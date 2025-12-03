@@ -35,17 +35,18 @@ Sistema de irrigação automatizado com ESP32 que se conecta ao Firebase Realtim
    - Procure e instale: `Firebase ESP Client`
 
 3. **Configure as credenciais**:
-   - Edite `meu-jardim.ino`
-   - Configure suas credenciais Wi-Fi:
+   - Copie o arquivo de exemplo:
+     ```bash
+     cp secrets.h.example secrets.h
+     ```
+   - Edite `secrets.h` e preencha com suas credenciais:
      ```cpp
      #define WIFI_SSID "Seu_WiFi"
      #define WIFI_PASSWORD "Sua_Senha"
-     ```
-   - Configure suas credenciais Firebase:
-     ```cpp
      #define API_KEY "Sua_API_Key"
      #define DATABASE_URL "https://seu-projeto.firebaseio.com/"
      ```
+   - ⚠️ **Importante**: O arquivo `secrets.h` está no `.gitignore` e não será commitado. Isso mantém suas credenciais seguras.
 
 4. **Configure os pinos** (se necessário):
    - Edite `relay.h` para ajustar os pinos dos relés
