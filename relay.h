@@ -4,7 +4,7 @@
 #include <Arduino.h>
 
 // Pinos dos relés (ajuste conforme sua placa)
-#define RELAY_ZONE1_PIN 25
+#define RELAY_ZONE1_PIN 32
 #define RELAY_ZONE2_PIN 26
 
 class RelayController {

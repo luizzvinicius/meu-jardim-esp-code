@@ -81,6 +81,7 @@ bool connectWiFi() {
   }
   
   Serial.println("WiFi: Desconectado");
+  Serial.print(WIFI_SSID);
   return false;
 }
 
@@ -217,6 +218,50 @@ void updateHumiditySensor(int porcentagem) {
   }
 }
 
+void updateIrrigationStatus() {
+  if (!isFirebaseReady()) {
+    return;
+  }
+  
+  bool isActive = irrigationScheduler.isIrrigating();
+  
+  if (isActive) {
+    uint32_t currentTime = 0;
+    struct tm timeinfo;
+    if (getLocalTime(&timeinfo)) {
+      time_t now = mktime(&timeinfo);
+      if (now != -1) {
+        currentTime = (uint32_t)now;
+      }
+    }
+    
+    if (currentTime == 0) {
+      return;
+    }
+    
+    uint32_t zone1Shutdown = configManager.getZone1ShutdownTime();
+    uint32_t zone2Shutdown = configManager.getZone2ShutdownTime();
+    
+    FirebaseJson json;
+    json.set("isActive", true);
+    json.set("startTime", currentTime);
+    
+    if (zone1Shutdown > 0) {
+      json.set("zone1EndTime", zone1Shutdown);
+    }
+    if (zone2Shutdown > 0) {
+      json.set("zone2EndTime", zone2Shutdown);
+    }
+    
+    Firebase.RTDB.setJSON(&fbdo, "/irrigation/status", &json);
+  } else {
+    // Clear irrigation status when not active
+    FirebaseJson json;
+    json.set("isActive", false);
+    Firebase.RTDB.setJSON(&fbdo, "/irrigation/status", &json);
+  }
+}
+
 // ============================================
 // FUNÇÕES DE INICIALIZAÇÃO DO SISTEMA
 // ============================================
@@ -302,6 +347,11 @@ void setup() {
   
   checkActiveZonesOnStartup();
   
+  // Update initial irrigation status if zones are active
+  if (irrigationScheduler.isIrrigating()) {
+    // Will be updated in loop after Firebase is ready
+  }
+  
   if (!connectWiFi()) {
     return;
   }
@@ -358,6 +408,14 @@ void loop() {
       Serial.print("Próxima irrigação em: ");
       Serial.println(timeLeft);
     }
+  }
+  
+  // Update irrigation status in Firebase
+  static bool lastIrrigationState = false;
+  bool currentIrrigationState = irrigationScheduler.isIrrigating();
+  if (currentIrrigationState != lastIrrigationState || currentIrrigationState) {
+    updateIrrigationStatus();
+    lastIrrigationState = currentIrrigationState;
   }
   
   delay(100);

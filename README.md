@@ -183,7 +183,7 @@ Loop Principal:
 ### Pinos Padrão
 
 - **Sensor de Umidade**: GPIO 33
-- **Relé Zona 1**: GPIO 25
+- **Relé Zona 1**: GPIO 32
 - **Relé Zona 2**: GPIO 26
 
 Para alterar, edite os arquivos correspondentes:
@@ -211,22 +211,8 @@ Para informações técnicas detalhadas sobre o sistema de irrigação, consulte
 - Verifique a conexão do sensor no pino correto
 - Ajuste `VALOR_SECO` e `VALOR_MOLHADO` conforme seu sensor
 
-## 🔐 Segurança
 
-⚠️ **Importante**: 
-- Não commite credenciais no repositório
-- Use variáveis de ambiente ou arquivos de configuração separados
-- Configure as regras de segurança do Firebase adequadamente
+## Desenvolvido por 
 
-## 📝 Licença
-
-Este projeto é parte do sistema Meu Jardim.
-
-## 🤝 Contribuindo
-
-Sugestões e melhorias são bem-vindas!
-
----
-
-**Desenvolvido com ❤️ para automação de irrigação**
-
+- [Luiz Vinicius](https://github.com/luizzvinicius)
+- [Eliezir Moreira](https://github.com/eliezir)
